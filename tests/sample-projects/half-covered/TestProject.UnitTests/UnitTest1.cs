@@ -2,17 +2,17 @@ namespace TestProject.UnitTests;
 
 public class UnitTest1
 {
-    [Fact]
-    public void TestClass1Covered()
+    [Test]
+    public async Task TestClass1Covered()
     {
         var result = Class1.Covered("test");
-        Assert.Equal("test", result);
+        await Assert.That(result).IsEqualTo("test");
     }
 
-    [Fact]
-    public void TestProgramCovered()
+    [Test]
+    public async Task TestProgramCovered()
     {
         var result = Program.Covered("test");
-        Assert.Equal("test", result);
+        await Assert.That(result).IsEqualTo("test");
     }
 }
