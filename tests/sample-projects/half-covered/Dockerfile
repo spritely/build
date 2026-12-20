@@ -1,9 +1,9 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble-amd64@sha256:ff4cfb62e462e1799984ddf29592e9ace7594fe66e1608367d358827653a5c54 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble-amd64@sha256:cfc63bfc6fbaab90db58e073df75f84b89b19fae78dcd685e4f4ab60a2de1e17 AS build
 WORKDIR /app
 COPY . .
 RUN dotnet build TestProject
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0.15-noble-amd64@sha256:723ca7619b70b00578c3e4b9b6772bd0797a4419e40b9c47fe2ba06809e95345
+FROM mcr.microsoft.com/dotnet/runtime:10.0.16-noble-amd64@sha256:d2e9d801f90a8a4c487c19100eada169e983260bf5afc2076ab9616c54422a3e
 WORKDIR /app
 COPY --from=build /app/TestProject/bin/Debug/net10.0 .
 CMD ["dotnet", "TestProject.dll"]
