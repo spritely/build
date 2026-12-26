@@ -17,7 +17,7 @@ runs:
 
     - id: version
       name: Get semantic version
-      uses: spritely/actions.semantic-version/get@07feaca8fa5ee976a31459ab70cd1d0edc4e660b # v0.8.93
+      uses: spritely/actions.semantic-version/get@5584017b9f8ed61596340789bb06eac14fb415ce # v0.8.95
       with:
         skipCheckout: true
         writeSummary: false
